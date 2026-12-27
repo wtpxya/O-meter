@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#100e19">
   <title>O-Meter</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
   <main class="app">
@@ -59,6 +59,36 @@
       <article class="card panel"><h2>Comparaison des périodes</h2><div class="compare-row"><span>Cette semaine</span><strong id="compareWeek">0</strong></div><div class="compare-row"><span>Semaine précédente</span><strong id="comparePrevWeek">0</strong></div><div class="compare-row"><span>Ce mois</span><strong id="compareMonth">0</strong></div><div class="compare-row"><span>Mois précédent</span><strong id="comparePrevMonth">0</strong></div></article>
     </section>
 
+    <section id="analysisPage" class="page">
+      <div class="page-title"><div><span class="eyebrow">FILTRES & COMPARAISONS</span><h2>Analyses</h2></div></div>
+      <article class="card panel">
+        <div class="section-head"><h2>Analyse A</h2><span class="muted">Recherche principale</span></div>
+        <div class="analysis-filters">
+          <label class="form-label">Période<select id="aPeriod"><option value="7">7 derniers jours</option><option value="30">30 derniers jours</option><option value="month">Ce mois</option><option value="prevmonth">Mois précédent</option><option value="year">Cette année</option><option value="all">Tout l’historique</option><option value="custom">Personnalisée</option></select></label>
+          <div class="date-range" id="aDates"><label class="form-label">Du<input type="date" id="aStart"></label><label class="form-label">Au<input type="date" id="aEnd"></label></div>
+          <label class="form-label">Personne<select id="aPerson"><option value="all">Tout le monde</option><option value="homme">Homme</option><option value="femme">Femme</option></select></label>
+          <label class="form-label">Type d’orgasme<select id="aType"><option value="all">Tous</option><option value="complet">Complets</option><option value="ruine">Ruinés</option></select></label>
+          <label class="form-label">Méthode<select id="aMethod"><option value="all">Toutes les méthodes</option></select></label>
+          <label class="form-label">Position<select id="aPosition"><option value="all">Toutes les positions</option></select></label>
+        </div>
+        <div id="aResults" class="analysis-results"></div>
+      </article>
+      <article class="card panel">
+        <div class="section-head"><h2>Analyse B</h2><label class="compare-toggle"><input type="checkbox" id="compareToggle"> Activer la comparaison</label></div>
+        <div id="bAnalysis" class="analysis-hidden">
+          <div class="analysis-filters">
+            <label class="form-label">Période<select id="bPeriod"><option value="7">7 derniers jours</option><option value="30">30 derniers jours</option><option value="month">Ce mois</option><option value="prevmonth">Mois précédent</option><option value="year">Cette année</option><option value="all">Tout l’historique</option><option value="custom">Personnalisée</option></select></label>
+            <div class="date-range" id="bDates"><label class="form-label">Du<input type="date" id="bStart"></label><label class="form-label">Au<input type="date" id="bEnd"></label></div>
+            <label class="form-label">Personne<select id="bPerson"><option value="all">Tout le monde</option><option value="homme">Homme</option><option value="femme">Femme</option></select></label>
+            <label class="form-label">Type d’orgasme<select id="bType"><option value="all">Tous</option><option value="complet">Complets</option><option value="ruine">Ruinés</option></select></label>
+            <label class="form-label">Méthode<select id="bMethod"><option value="all">Toutes les méthodes</option></select></label>
+            <label class="form-label">Position<select id="bPosition"><option value="all">Toutes les positions</option></select></label>
+          </div>
+          <div id="bResults" class="analysis-results"></div>
+        </div>
+        <p class="analysis-hint">Active la comparaison pour confronter deux recherches avec des périodes ou des filtres différents.</p>
+      </article>
+    </section>
     <section id="historyPage" class="page">
       <div class="page-title"><div><span class="eyebrow">TOUTES TES ENTRÉES</span><h2>Historique</h2></div><button id="importBtn" class="small-btn">Importer</button><input id="importFile" type="file" accept="application/json,.json" hidden></div>
       <article class="card panel"><div class="section-head"><h2>Journal complet</h2><span class="muted" id="historyCount"></span></div><div id="fullHistory" class="event-list"></div></article>
@@ -79,11 +109,12 @@
       <button class="tab active" data-tab="home"><span>⌂</span>Accueil</button>
       <button class="tab" data-tab="calendar"><span>▦</span>Calendrier</button>
       <button class="tab" data-tab="stats"><span>▥</span>Stats</button>
+      <button class="tab" data-tab="analysis"><span>⌕</span>Analyses</button>
       <button class="tab" data-tab="history"><span>☷</span>Historique</button>
       <button class="tab" data-tab="goals"><span>☆</span>Objectifs</button>
     </nav>
     <footer>O-Meter · Données stockées sur cet appareil.</footer>
   </main>
-  <div id="eventModal" class="modal" aria-hidden="true"><div class="modal-card"><div class="modal-head"><h2>Nouvel événement</h2><button id="closeModal" class="round-btn" aria-label="Fermer">×</button></div><form id="eventForm"><div id="formFields"></div><label class="form-label">Date et heure<input id="eventDate" type="datetime-local" required></label><label class="form-label">Note (facultative)<textarea id="eventNote" rows="2" placeholder="Ajouter une précision…"></textarea></label><div class="modal-actions"><button type="button" id="cancelModal" class="small-btn">Annuler</button><button type="submit" class="add">Enregistrer</button></div></form></div></div><script src="app.js?v=10"></script>
+  <div id="eventModal" class="modal" aria-hidden="true"><div class="modal-card"><div class="modal-head"><h2>Nouvel événement</h2><button id="closeModal" class="round-btn" aria-label="Fermer">×</button></div><form id="eventForm"><div id="formFields"></div><label class="form-label">Date et heure<input id="eventDate" type="datetime-local" required></label><label class="form-label">Note (facultative)<textarea id="eventNote" rows="2" placeholder="Ajouter une précision…"></textarea></label><div class="modal-actions"><button type="button" id="cancelModal" class="small-btn">Annuler</button><button type="submit" class="add">Enregistrer</button></div></form></div></div><script src="app.js?v=11"></script>
 </body>
 </html>
