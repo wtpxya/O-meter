@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#100e19">
   <title>O-Meter</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
   <main class="app">
@@ -59,6 +59,26 @@
       <article class="card panel"><h2>Comparaison des périodes</h2><div class="compare-row"><span>Cette semaine</span><strong id="compareWeek">0</strong></div><div class="compare-row"><span>Semaine précédente</span><strong id="comparePrevWeek">0</strong></div><div class="compare-row"><span>Ce mois</span><strong id="compareMonth">0</strong></div><div class="compare-row"><span>Mois précédent</span><strong id="comparePrevMonth">0</strong></div></article>
     </section>
 
+    <section id="chastityPage" class="page">
+      <div class="page-title"><div><span class="eyebrow">SUIVI INDÉPENDANT</span><h2>Chasteté</h2></div></div>
+      <article class="card chastity-hero">
+        <div class="eyebrow">PÉRIODE EN COURS</div>
+        <div id="chastityStatus" class="chastity-status">Aucune période active</div>
+        <div id="chastityTimer" class="chastity-timer">—</div>
+        <div id="chastitySince" class="muted">Démarre une période quand tu mets la cage.</div>
+        <button id="chastityStart" class="add">＋ Démarrer une période</button>
+        <button id="chastityEnd" class="small-btn chastity-end" hidden>Terminer la période</button>
+      </article>
+      <div class="stats-grid">
+        <article class="card stat"><span>Périodes terminées</span><strong id="chastityCount">0</strong><small>périodes enregistrées</small></article>
+        <article class="card stat"><span>Temps cumulé</span><strong id="chastityTotal">0 h</strong><small>en cage au total</small></article>
+        <article class="card stat"><span>Record personnel</span><strong id="chastityRecord">—</strong><small id="chastityRecordDate">plus longue période</small></article>
+        <article class="card stat"><span>Durée moyenne</span><strong id="chastityAverage">—</strong><small>périodes terminées</small></article>
+      </div>
+      <article class="card panel"><div class="section-head"><h2>Historique des périodes</h2><span class="muted" id="chastityHistoryCount"></span></div><div id="chastityHistory" class="event-list"></div></article>
+      <p class="chastity-note">Ce suivi est indépendant du journal d’orgasmes : un orgasme ne démarre ni n’arrête une période. Seuls les boutons ci-dessus modifient ce compteur.</p>
+    </section>
+
     <section id="analysisPage" class="page">
       <div class="page-title"><div><span class="eyebrow">FILTRES & COMPARAISONS</span><h2>Analyses</h2></div></div>
       <article class="card panel">
@@ -109,12 +129,13 @@
       <button class="tab active" data-tab="home"><span>⌂</span>Accueil</button>
       <button class="tab" data-tab="calendar"><span>▦</span>Calendrier</button>
       <button class="tab" data-tab="stats"><span>▥</span>Stats</button>
+      <button class="tab" data-tab="chastity"><span>◉</span>Chasteté</button>
       <button class="tab" data-tab="analysis"><span>⌕</span>Analyses</button>
       <button class="tab" data-tab="history"><span>☷</span>Historique</button>
       <button class="tab" data-tab="goals"><span>☆</span>Objectifs</button>
     </nav>
     <footer>O-Meter · Données stockées sur cet appareil.</footer>
   </main>
-  <div id="eventModal" class="modal" aria-hidden="true"><div class="modal-card"><div class="modal-head"><h2>Nouvel événement</h2><button id="closeModal" class="round-btn" aria-label="Fermer">×</button></div><form id="eventForm"><div id="formFields"></div><label class="form-label">Date et heure<input id="eventDate" type="datetime-local" required></label><label class="form-label">Note (facultative)<textarea id="eventNote" rows="2" placeholder="Ajouter une précision…"></textarea></label><div class="modal-actions"><button type="button" id="cancelModal" class="small-btn">Annuler</button><button type="submit" class="add">Enregistrer</button></div></form></div></div><script src="app.js?v=11"></script>
+  <div id="eventModal" class="modal" aria-hidden="true"><div class="modal-card"><div class="modal-head"><h2>Nouvel événement</h2><button id="closeModal" class="round-btn" aria-label="Fermer">×</button></div><form id="eventForm"><div id="formFields"></div><label class="form-label">Date et heure<input id="eventDate" type="datetime-local" required></label><label class="form-label">Note (facultative)<textarea id="eventNote" rows="2" placeholder="Ajouter une précision…"></textarea></label><div class="modal-actions"><button type="button" id="cancelModal" class="small-btn">Annuler</button><button type="submit" class="add">Enregistrer</button></div></form></div></div><script src="app.js?v=15"></script>
 </body>
 </html>
