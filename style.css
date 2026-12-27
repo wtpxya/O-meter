@@ -26,3 +26,11 @@ footer{text-align:center;color:#817a91;font-size:10px;padding:15px 8px 3px}
 .ruined-text{color:#ff626d!important;font-weight:800}.day .dot-ruined{background:#ff4d5a;box-shadow:0 0 5px #ff4d5a88}.event-person-line{display:block}.analysis-entry .ruined-text{font-size:10px}
 
 .chastity-hero{padding:25px 19px 20px;text-align:center;margin:12px 0}.chastity-status{font-size:14px;color:var(--accent);font-weight:750;margin:12px 0 4px}.chastity-timer{font-size:clamp(25px,7vw,36px);font-weight:850;letter-spacing:-1px;font-variant-numeric:tabular-nums;margin:8px 0}.chastity-hero .muted{display:block;margin:8px 0 18px}.chastity-end{width:100%;margin-top:10px;padding:13px;border-color:#ff626d66;color:#ff8b92}.chastity-badge{align-self:center;font-size:10px;color:var(--muted);white-space:nowrap}.active-badge{color:#c5a5ff}.chastity-note{font-size:10px;line-height:1.5;color:var(--muted);text-align:center;padding:0 12px 12px}.tabbar{grid-template-columns:repeat(7,1fr)}@media(max-width:390px){.tab{font-size:7px}.tab span{font-size:16px}}
+.chastity-analysis-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;padding:13px;background:#ffffff08;border:1px solid var(--line);border-radius:13px}
+.chastity-analysis-summary>div{min-width:0}.chastity-analysis-summary span,.chastity-analysis-summary small{display:block;color:var(--muted);font-size:10px}.chastity-analysis-summary strong{display:block;font-size:19px;margin:6px 0;overflow-wrap:anywhere}.chastity-analysis-summary>div:first-child strong{color:#c5a5ff}.chastity-analysis-summary>div:nth-child(2) strong{color:#75baff}.chastity-range-label{grid-column:1/-1;padding-top:5px}
+.chastity-pie-wrap{display:flex;align-items:center;justify-content:center;gap:22px;padding:12px 4px;flex-wrap:wrap}
+.chastity-pie{width:172px;height:172px;border-radius:50%;display:grid;place-items:center;position:relative;flex:0 0 172px;background:#ffffff18}
+.chastity-pie:after{content:"";position:absolute;inset:28px;border-radius:50%;background:#211d30}
+.chastity-pie span{position:relative;z-index:1;font-size:27px;font-weight:800}
+.chastity-analysis .date-range{display:none}
+@media(max-width:350px){.chastity-analysis-summary{grid-template-columns:1fr}}
