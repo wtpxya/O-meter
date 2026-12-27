@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#100e19">
   <title>O-Meter</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <main class="app">
@@ -39,7 +39,7 @@
         <div class="calendar-head"><button id="prevMonth" class="round-btn">‹</button><h3 id="calendarTitle"></h3><button id="nextMonth" class="round-btn">›</button></div>
         <div class="calendar-grid weekdays"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
         <div id="calendarGrid" class="calendar-grid"></div>
-        <div class="legend"><span><i class="level l1"></i>1</span><span><i class="level l2"></i>2</span><span><i class="level l3"></i>3+</span></div>
+        <div class="legend"><span><i class="dot dot-man"></i> Homme</span><span><i class="dot dot-woman"></i> Femme</span><span><i class="dot dot-couple"></i> Simultané</span></div>
       </article>
       <article class="card panel"><div class="section-head"><h2 id="selectedDateTitle">Journée sélectionnée</h2><strong id="selectedCount">0</strong></div><div id="selectedEvents" class="event-list"></div></article>
     </section>
@@ -84,6 +84,6 @@
     </nav>
     <footer>O-Meter · Données stockées sur cet appareil.</footer>
   </main>
-  <div id="eventModal" class="modal" aria-hidden="true"><div class="modal-card"><div class="modal-head"><h2>Nouvel événement</h2><button id="closeModal" class="round-btn" aria-label="Fermer">×</button></div><form id="eventForm"><div id="formFields"></div><label class="form-label">Date et heure<input id="eventDate" type="datetime-local" required></label><label class="form-label">Note (facultative)<textarea id="eventNote" rows="2" placeholder="Ajouter une précision…"></textarea></label><div class="modal-actions"><button type="button" id="cancelModal" class="small-btn">Annuler</button><button type="submit" class="add">Enregistrer</button></div></form></div></div><script src="app.js?v=7"></script>
+  <div id="eventModal" class="modal" aria-hidden="true"><div class="modal-card"><div class="modal-head"><h2>Nouvel événement</h2><button id="closeModal" class="round-btn" aria-label="Fermer">×</button></div><form id="eventForm"><div id="formFields"></div><label class="form-label">Date et heure<input id="eventDate" type="datetime-local" required></label><label class="form-label">Note (facultative)<textarea id="eventNote" rows="2" placeholder="Ajouter une précision…"></textarea></label><div class="modal-actions"><button type="button" id="cancelModal" class="small-btn">Annuler</button><button type="submit" class="add">Enregistrer</button></div></form></div></div><script src="app.js?v=8"></script>
 </body>
 </html>
