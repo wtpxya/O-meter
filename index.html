@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#100e19">
   <title>O-Meter</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
   <main class="app">
@@ -27,7 +27,9 @@
         <article class="card stat"><span>Aujourd’hui</span><strong id="today">0</strong><small>événement(s)</small></article>
         <article class="card stat"><span>Cette semaine</span><strong id="week">0</strong><small>événement(s)</small></article>
         <article class="card stat"><span>Ce mois-ci</span><strong id="month">0</strong><small>événement(s)</small></article>
-        <article class="card stat"><span>Dernier événement</span><strong id="since" class="timer">—</strong><small id="lastDate">Aucun enregistrement</small></article>
+        <article class="card stat"><span>Dernier orgasme · Homme</span><strong id="sinceMan" class="timer">—</strong><small id="lastManDate">Aucun orgasme enregistré</small></article>
+        <article class="card stat"><span>Dernier orgasme · Femme</span><strong id="sinceWoman" class="timer">—</strong><small id="lastWomanDate">Aucun orgasme enregistré</small></article>
+        <article class="card stat"><span>Dernier orgasme commun</span><strong id="sinceCommon" class="timer">—</strong><small id="lastCommonDate">Aucun orgasme commun enregistré</small></article>
       </div>
       <article class="card panel"><div class="section-head"><h2>Cette semaine</h2><span class="muted" id="weekRange"></span></div><div id="homeWeek" class="mini-bars"></div></article>
       <article class="card panel"><div class="section-head"><h2>Derniers événements</h2><button class="text-btn" data-go="history">Tout voir</button></div><div id="homeRecent"></div></article>
@@ -157,6 +159,6 @@
     </nav>
     <footer>O-Meter · Données stockées sur cet appareil.</footer>
   </main>
-  <div id="eventModal" class="modal" aria-hidden="true"><div class="modal-card"><div class="modal-head"><h2>Nouvel événement</h2><button id="closeModal" class="round-btn" aria-label="Fermer">×</button></div><form id="eventForm"><div id="formFields"></div><label class="form-label">Date et heure<input id="eventDate" type="datetime-local" required></label><label class="form-label">Note (facultative)<textarea id="eventNote" rows="2" placeholder="Ajouter une précision…"></textarea></label><div class="modal-actions"><button type="button" id="cancelModal" class="small-btn">Annuler</button><button type="submit" class="add">Enregistrer</button></div></form></div></div><script src="app.js?v=18"></script>
+  <div id="eventModal" class="modal" aria-hidden="true"><div class="modal-card"><div class="modal-head"><h2>Nouvel événement</h2><button id="closeModal" class="round-btn" aria-label="Fermer">×</button></div><form id="eventForm"><div id="formFields"></div><label class="form-label">Date et heure<input id="eventDate" type="datetime-local" required></label><label class="form-label">Note (facultative)<textarea id="eventNote" rows="2" placeholder="Ajouter une précision…"></textarea></label><div class="modal-actions"><button type="button" id="cancelModal" class="small-btn">Annuler</button><button type="submit" class="add">Enregistrer</button></div></form></div></div><script src="app.js?v=19"></script>
 </body>
 </html>
