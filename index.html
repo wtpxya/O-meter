@@ -3,34 +3,84 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#171326">
+  <meta name="theme-color" content="#100e19">
   <title>O-Meter</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="app">
-    <header>
+    <header class="topbar">
       <div class="brand"><span class="brand-mark">O</span><div><h1>O-Meter</h1><p>Ton journal, tes statistiques.</p></div></div>
-      <button id="installBtn" class="install hidden">Installer</button>
+      <button id="exportBtn" class="icon-btn" aria-label="Exporter la sauvegarde">⇧</button>
     </header>
-    <section class="hero card">
-      <div class="eyebrow">TOTAL ENREGISTRÉ</div>
-      <div class="total" id="total">0</div>
-      <div class="sub">événement(s) au compteur</div>
-      <button id="addBtn" class="add">＋ Enregistrer un orgasme</button>
-      <div class="undo-row"><button id="undoBtn" class="text-btn" disabled>Annuler la dernière saisie</button></div>
+
+    <section id="homePage" class="page active">
+      <div class="hero card">
+        <div class="eyebrow">TOTAL ENREGISTRÉ</div>
+        <div class="total" id="total">0</div>
+        <div class="sub">événement(s) au compteur</div>
+        <button id="addBtn" class="add">＋ Enregistrer un orgasme</button>
+        <div class="undo-row"><button id="undoBtn" class="text-btn" disabled>Annuler la dernière saisie</button></div>
+      </div>
+      <div class="stats-grid">
+        <article class="card stat"><span>Aujourd’hui</span><strong id="today">0</strong><small>événement(s)</small></article>
+        <article class="card stat"><span>Cette semaine</span><strong id="week">0</strong><small>événement(s)</small></article>
+        <article class="card stat"><span>Ce mois-ci</span><strong id="month">0</strong><small>événement(s)</small></article>
+        <article class="card stat"><span>Dernier événement</span><strong id="since" class="timer">—</strong><small id="lastDate">Aucun enregistrement</small></article>
+      </div>
+      <article class="card panel"><div class="section-head"><h2>Cette semaine</h2><span class="muted" id="weekRange"></span></div><div id="homeWeek" class="mini-bars"></div></article>
+      <article class="card panel"><div class="section-head"><h2>Derniers événements</h2><button class="text-btn" data-go="history">Tout voir</button></div><div id="homeRecent"></div></article>
     </section>
-    <section class="stats-grid">
-      <article class="card stat"><span>Aujourd’hui</span><strong id="today">0</strong><small>événement(s)</small></article>
-      <article class="card stat"><span>Ce mois-ci</span><strong id="month">0</strong><small>événement(s)</small></article>
-      <article class="card stat wide"><span>Depuis le dernier</span><strong id="since">—</strong><small id="lastDate">Aucun enregistrement</small></article>
+
+    <section id="calendarPage" class="page">
+      <div class="page-title"><div><span class="eyebrow">VUE D’ENSEMBLE</span><h2>Calendrier</h2></div></div>
+      <article class="card panel">
+        <div class="calendar-head"><button id="prevMonth" class="round-btn">‹</button><h3 id="calendarTitle"></h3><button id="nextMonth" class="round-btn">›</button></div>
+        <div class="calendar-grid weekdays"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+        <div id="calendarGrid" class="calendar-grid"></div>
+        <div class="legend"><span><i class="level l1"></i>1</span><span><i class="level l2"></i>2</span><span><i class="level l3"></i>3+</span></div>
+      </article>
+      <article class="card panel"><div class="section-head"><h2 id="selectedDateTitle">Journée sélectionnée</h2><strong id="selectedCount">0</strong></div><div id="selectedEvents" class="event-list"></div></article>
     </section>
-    <section class="card history-card">
-      <div class="section-head"><h2>Historique récent</h2><button id="exportBtn" class="text-btn">Exporter</button></div>
-      <div id="history" class="history"><p class="empty">Rien pour le moment. Ton premier enregistrement apparaîtra ici.</p></div>
+
+    <section id="statsPage" class="page">
+      <div class="page-title"><div><span class="eyebrow">CHIFFRES & TENDANCES</span><h2>Statistiques</h2></div></div>
+      <article class="card panel"><div class="section-head"><h2>7 derniers jours</h2><span class="muted">par jour</span></div><div id="dailyChart" class="bar-chart"></div></article>
+      <article class="card panel"><div class="section-head"><h2>6 derniers mois</h2><span class="muted">par mois</span></div><div id="monthlyChart" class="bar-chart monthly"></div></article>
+      <div class="stats-grid">
+        <article class="card stat"><span>Moyenne / jour</span><strong id="avgDay">0</strong><small>depuis le début</small></article>
+        <article class="card stat"><span>Moyenne / mois</span><strong id="avgMonth">0</strong><small>depuis le début</small></article>
+        <article class="card stat"><span>Meilleure journée</span><strong id="bestDay">0</strong><small id="bestDayDate">—</small></article>
+        <article class="card stat"><span>Mois record</span><strong id="bestMonth">0</strong><small id="bestMonthDate">—</small></article>
+      </div>
+      <article class="card panel"><h2>Comparaison des périodes</h2><div class="compare-row"><span>Cette semaine</span><strong id="compareWeek">0</strong></div><div class="compare-row"><span>Semaine précédente</span><strong id="comparePrevWeek">0</strong></div><div class="compare-row"><span>Ce mois</span><strong id="compareMonth">0</strong></div><div class="compare-row"><span>Mois précédent</span><strong id="comparePrevMonth">0</strong></div></article>
     </section>
-    <footer>Les données restent sur cet appareil. Pense à exporter une sauvegarde de temps en temps.</footer>
+
+    <section id="historyPage" class="page">
+      <div class="page-title"><div><span class="eyebrow">TOUTES TES ENTRÉES</span><h2>Historique</h2></div><button id="importBtn" class="small-btn">Importer</button><input id="importFile" type="file" accept="application/json,.json" hidden></div>
+      <article class="card panel"><div class="section-head"><h2>Journal complet</h2><span class="muted" id="historyCount"></span></div><div id="fullHistory" class="event-list"></div></article>
+    </section>
+
+    <section id="goalsPage" class="page">
+      <div class="page-title"><div><span class="eyebrow">CAPS & PERSONNELS</span><h2>Objectifs & records</h2></div></div>
+      <article class="card panel"><h2>Mes objectifs</h2><div class="goal"><div class="goal-head"><span>Objectif hebdomadaire</span><button id="editWeekGoal" class="text-btn">Modifier</button></div><div class="goal-number"><strong id="weekGoalValue">—</strong><span id="weekGoalProgress"></span></div><div class="progress"><i id="weekProgress"></i></div></div><div class="goal"><div class="goal-head"><span>Objectif mensuel</span><button id="editMonthGoal" class="text-btn">Modifier</button></div><div class="goal-number"><strong id="monthGoalValue">—</strong><span id="monthGoalProgress"></span></div><div class="progress"><i id="monthProgress"></i></div></div></article>
+      <div class="stats-grid">
+        <article class="card stat"><span>Record sur une journée</span><strong id="recordDay">0</strong><small id="recordDayDate">—</small></article>
+        <article class="card stat"><span>Record sur un mois</span><strong id="recordMonth">0</strong><small id="recordMonthDate">—</small></article>
+        <article class="card stat wide"><span>Plus longue période sans événement</span><strong id="longestGap">—</strong><small>entre deux enregistrements</small></article>
+        <article class="card stat wide"><span>Période actuelle sans événement</span><strong id="currentGap">—</strong><small>depuis le dernier enregistrement</small></article>
+      </div>
+    </section>
+
+    <nav class="tabbar" aria-label="Navigation principale">
+      <button class="tab active" data-tab="home"><span>⌂</span>Accueil</button>
+      <button class="tab" data-tab="calendar"><span>▦</span>Calendrier</button>
+      <button class="tab" data-tab="stats"><span>▥</span>Stats</button>
+      <button class="tab" data-tab="history"><span>☷</span>Historique</button>
+      <button class="tab" data-tab="goals"><span>☆</span>Objectifs</button>
+    </nav>
+    <footer>O-Meter · Données stockées sur cet appareil.</footer>
   </main>
   <script src="app.js"></script>
 </body>
