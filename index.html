@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#100e19">
   <title>O-Meter</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
   <main class="app">
@@ -75,6 +75,27 @@
         <article class="card stat"><span>Record personnel</span><strong id="chastityRecord">—</strong><small id="chastityRecordDate">plus longue période</small></article>
         <article class="card stat"><span>Durée moyenne</span><strong id="chastityAverage">—</strong><small>périodes terminées</small></article>
       </div>
+      <article class="card panel chastity-analysis">
+        <div class="section-head"><h2>Analyse d’une période</h2><span class="muted">Temps encagé / libre</span></div>
+        <label class="form-label">Période à analyser
+          <select id="chastityAnalysisPeriod">
+            <option value="7">7 derniers jours</option><option value="30">30 derniers jours</option>
+            <option value="month">Ce mois-ci</option><option value="prevmonth">Mois précédent</option>
+            <option value="year">Cette année</option><option value="all">Tout l’historique</option>
+            <option value="custom">Période personnalisée</option>
+          </select>
+        </label>
+        <div id="chastityAnalysisDates" class="date-range">
+          <label class="form-label">Du<input type="datetime-local" id="chastityAnalysisStart"></label>
+          <label class="form-label">Au<input type="datetime-local" id="chastityAnalysisEnd"></label>
+        </div>
+        <div id="chastityAnalysisSummary" class="chastity-analysis-summary"></div>
+        <div class="chastity-pie-wrap">
+          <div id="chastityPie" class="chastity-pie"><span id="chastityPieCenter">—</span></div>
+          <div id="chastityPieLegend" class="pie-legend"></div>
+        </div>
+        <p class="pie-footnote">Le temps encagé est calculé uniquement sur les portions des périodes de cage qui chevauchent la période sélectionnée. Le reste est compté comme temps libre.</p>
+      </article>
       <article class="card panel"><div class="section-head"><h2>Historique des périodes</h2><span class="muted" id="chastityHistoryCount"></span></div><div id="chastityHistory" class="event-list"></div></article>
       <p class="chastity-note">Ce suivi est indépendant du journal d’orgasmes : un orgasme ne démarre ni n’arrête une période. Seuls les boutons ci-dessus modifient ce compteur.</p>
     </section>
@@ -136,6 +157,6 @@
     </nav>
     <footer>O-Meter · Données stockées sur cet appareil.</footer>
   </main>
-  <div id="eventModal" class="modal" aria-hidden="true"><div class="modal-card"><div class="modal-head"><h2>Nouvel événement</h2><button id="closeModal" class="round-btn" aria-label="Fermer">×</button></div><form id="eventForm"><div id="formFields"></div><label class="form-label">Date et heure<input id="eventDate" type="datetime-local" required></label><label class="form-label">Note (facultative)<textarea id="eventNote" rows="2" placeholder="Ajouter une précision…"></textarea></label><div class="modal-actions"><button type="button" id="cancelModal" class="small-btn">Annuler</button><button type="submit" class="add">Enregistrer</button></div></form></div></div><script src="app.js?v=15"></script>
+  <div id="eventModal" class="modal" aria-hidden="true"><div class="modal-card"><div class="modal-head"><h2>Nouvel événement</h2><button id="closeModal" class="round-btn" aria-label="Fermer">×</button></div><form id="eventForm"><div id="formFields"></div><label class="form-label">Date et heure<input id="eventDate" type="datetime-local" required></label><label class="form-label">Note (facultative)<textarea id="eventNote" rows="2" placeholder="Ajouter une précision…"></textarea></label><div class="modal-actions"><button type="button" id="cancelModal" class="small-btn">Annuler</button><button type="submit" class="add">Enregistrer</button></div></form></div></div><script src="app.js?v=16"></script>
 </body>
 </html>
