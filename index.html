@@ -79,7 +79,7 @@
       </div>
       <article class="card panel chastity-analysis">
         <div class="section-head"><h2>Analyse d’une période</h2><span class="muted">Temps encagé / libre</span></div>
-        <label class="form-label">Période à analyser
+        <label class="form-label">Modèle de cage<select id="chastityAnalysisModel"><option value="all">Tous les modèles</option><option>Plate</option><option>Micro</option><option>Courte</option><option>Normale</option><option>Non précisé</option></select></label>\n        <label class="form-label">Période à analyser
           <select id="chastityAnalysisPeriod">
             <option value="7">7 derniers jours</option><option value="30">30 derniers jours</option>
             <option value="month">Ce mois-ci</option><option value="prevmonth">Mois précédent</option>
@@ -160,6 +160,6 @@
     </nav>
     <footer>O-Meter · Données stockées sur cet appareil.</footer>
   </main>
-  <div id="eventModal" class="modal" aria-hidden="true"><div class="modal-card"><div class="modal-head"><h2>Nouvel événement</h2><button id="closeModal" class="round-btn" aria-label="Fermer">×</button></div><form id="eventForm"><div id="formFields"></div><label class="form-label">Date et heure<input id="eventDate" type="datetime-local" required></label><label class="form-label">Note (facultative)<textarea id="eventNote" rows="2" placeholder="Ajouter une précision…"></textarea></label><div class="modal-actions"><button type="button" id="cancelModal" class="small-btn">Annuler</button><button type="submit" class="add">Enregistrer</button></div></form></div></div><script src="app.js?v=21"></script>
+  <div id="eventModal" class="modal" aria-hidden="true"><div class="modal-card"><div class="modal-head"><h2>Nouvel événement</h2><button id="closeModal" class="round-btn" aria-label="Fermer">×</button></div><form id="eventForm"><div id="formFields"></div><label class="form-label">Date et heure<input id="eventDate" type="datetime-local" required></label><label class="form-label">Note (facultative)<textarea id="eventNote" rows="2" placeholder="Ajouter une précision…"></textarea></label><div class="modal-actions"><button type="button" id="cancelModal" class="small-btn">Annuler</button><button type="submit" class="add">Enregistrer</button></div></form></div></div><script src="app.js?v=22"></script>
 </body>
 </html>
