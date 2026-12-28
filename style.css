@@ -113,3 +113,8 @@ footer{text-align:center;color:#817a91;font-size:10px;padding:15px 8px 3px}
 .chastity-visual-status{position:absolute;top:17px;right:18px;min-height:0;margin:0;display:block;z-index:2}
 .chastity-visual-status .status-label{display:none}
 .chastity-visual-status .status-symbol{display:block;width:34px;height:46px}
+
+/* Keep the free/encaged status label centered while the SVG sits in the corner */
+.chastity-visual-status .status-label{display:block;position:absolute;top:50px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.chastity-visual-status .free-label{color:#55d889}
+.chastity-visual-status .caged-label{color:#ff626d}
