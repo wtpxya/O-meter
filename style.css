@@ -86,3 +86,13 @@ footer{text-align:center;color:#817a91;font-size:10px;padding:15px 8px 3px}
 /* Encaged status: red signal, free status remains green */
 .chastity-status .caged-label{color:#ff626d}
 .chastity-status .caged-symbol{color:#ff626d;filter:drop-shadow(0 0 5px #ff626d88)}
+
+/* Keep the original period label; place the status pictogram in the upper slot */
+.chastity-visual-status{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:112px;margin:0 0 8px}
+.chastity-visual-status .status-label{font-size:16px;font-weight:800;letter-spacing:.2px}
+.chastity-visual-status .free-label{color:#55d889}
+.chastity-visual-status .caged-label{color:#ff626d}
+.chastity-visual-status .status-symbol{width:54px;height:64px;overflow:visible}
+.chastity-visual-status .free-symbol{color:#55d889;filter:drop-shadow(0 0 5px #55d88988);animation:freePulse 1.8s ease-in-out infinite}
+.chastity-visual-status .caged-symbol{color:#ff626d;filter:drop-shadow(0 0 5px #ff626d88)}
+@media(prefers-reduced-motion:reduce){.chastity-visual-status .free-symbol{animation:none}}
