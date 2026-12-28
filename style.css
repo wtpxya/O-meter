@@ -123,3 +123,8 @@ footer{text-align:center;color:#817a91;font-size:10px;padding:15px 8px 3px}
 .chastity-visual-status{position:static;display:flex;align-items:center;justify-content:center;width:100%;min-height:28px;margin:17px 0 12px}
 .chastity-visual-status .status-label{position:static;display:block;transform:none;font-size:16px;line-height:1.3;text-align:center;white-space:nowrap}
 .chastity-visual-status .status-symbol{position:absolute;top:17px;right:18px;display:block;width:34px;height:46px}
+
+/* Status label centered above the period state text; pictogram stays in top-right */
+.chastity-visual-status{position:static;display:flex;align-items:center;justify-content:center;width:100%;min-height:28px;margin:17px 0 12px}
+.chastity-visual-status .status-label{position:static;display:block;transform:none;font-size:16px;line-height:1.3;text-align:center;white-space:nowrap}
+.chastity-visual-status .status-symbol{position:absolute;top:17px;right:18px;display:block;width:34px;height:46px}
