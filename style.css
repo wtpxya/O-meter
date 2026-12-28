@@ -107,3 +107,9 @@ footer{text-align:center;color:#817a91;font-size:10px;padding:15px 8px 3px}
 .chastity-visual-status .status-label{font-size:16px;white-space:nowrap}
 .chastity-visual-status .status-symbol{width:34px;height:46px;flex:0 0 auto}
 .chastity-visual-status .free-symbol{animation:freePulse 1.8s ease-in-out infinite}
+
+/* Pin the status pictogram to the upper-right corner of the chastity card */
+.chastity-hero{position:relative}
+.chastity-visual-status{position:absolute;top:17px;right:18px;min-height:0;margin:0;display:block;z-index:2}
+.chastity-visual-status .status-label{display:none}
+.chastity-visual-status .status-symbol{display:block;width:34px;height:46px}
