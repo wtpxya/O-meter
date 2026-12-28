@@ -34,3 +34,5 @@ footer{text-align:center;color:#817a91;font-size:10px;padding:15px 8px 3px}
 .chastity-pie span{position:relative;z-index:1;font-size:27px;font-weight:800}
 .chastity-analysis .date-range{display:none}
 @media(max-width:350px){.chastity-analysis-summary{grid-template-columns:1fr}}
+
+.day-lock{position:absolute;top:3px;right:4px;font-size:10px;line-height:1;filter:drop-shadow(0 0 2px #000)}.chastity-event .event-main strong{color:#e8c66a}.chastity-event .event-note{color:#d9c58d}
