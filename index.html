@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#100e19">
   <title>O-Meter</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=32">
+  <link rel="stylesheet" href="style.css?v=33">
 </head>
 <body>
   <main class="app">
@@ -16,7 +16,7 @@
     </header>
 
     <section id="homePage" class="page active">
-      <div class="hero card"><div class="cage-lock-indicator" aria-label="Aucune période de chasteté"><svg class="lock-closed" viewBox="0 0 32 36" aria-hidden="true"><rect x="5" y="15" width="22" height="18" rx="4"/><path d="M10 15V10a6 6 0 0 1 12 0v5"/></svg><svg class="lock-open" viewBox="0 0 32 36" aria-hidden="true"><rect x="5" y="15" width="22" height="18" rx="4"/><path d="M10 15V10a6 6 0 0 1 11-3"/></svg></div>
+      <div class="hero card"><div class="cage-lock-indicator" aria-label="Aucune période de chasteté"><svg class="lock-closed" viewBox="0 0 32 36" aria-hidden="true"><path d="M7 15V10a9 9 0 0 1 18 0v5"/><rect x="4.5" y="15" width="23" height="18" rx="4"/><circle cx="16" cy="22" r="2.1"/><path d="M16 24v4"/></svg><svg class="lock-open" viewBox="0 0 32 36" aria-hidden="true"><path d="M7 15V10a9 9 0 0 1 18 0v3"/><rect x="4.5" y="15" width="23" height="18" rx="4"/><circle cx="16" cy="22" r="2.1"/><path d="M16 24v4"/></svg></div>
         <div class="eyebrow">TOTAL ENREGISTRÉ</div>
         <div class="total" id="total">0</div>
         <div class="sub">orgasmes enregistrés · homme + femme</div><div class="couple-total"><span>Homme <b id="homeManTotal">0</b></span><span>Femme <b id="homeWomanTotal">0</b></span></div>
@@ -160,6 +160,6 @@
     </nav>
     <footer>O-Meter · Données stockées sur cet appareil.</footer>
   </main>
-  <div id="eventModal" class="modal" aria-hidden="true"><div class="modal-card"><div class="modal-head"><h2>Nouvel événement</h2><button id="closeModal" class="round-btn" aria-label="Fermer">×</button></div><form id="eventForm"><div id="formFields"></div><label class="form-label">Date et heure<input id="eventDate" type="datetime-local" required></label><label class="form-label">Note (facultative)<textarea id="eventNote" rows="2" placeholder="Ajouter une précision…"></textarea></label><div class="modal-actions"><button type="button" id="cancelModal" class="small-btn">Annuler</button><button type="submit" class="add">Enregistrer</button></div></form></div></div><div id="editChastityModal" class="modal" aria-hidden="true"><div class="modal-card"><div class="modal-head"><h2>Modifier la période</h2><button id="closeChastityEditor" class="round-btn" type="button" aria-label="Fermer">×</button></div><form id="editChastityForm"><input id="editChastityId" type="hidden"><label class="form-label">Début<input id="editChastityStart" type="datetime-local" required></label><label class="form-label">Fin (laisser vide si en cours)<input id="editChastityEnd" type="datetime-local"></label><label class="form-label">Modèle au démarrage<select id="editChastityModel"><option>Plate</option><option>Micro</option><option>Courte</option><option>Normale</option><option>Non précisé</option></select></label><div class="modal-actions"><button type="button" id="cancelChastityEditor" class="small-btn">Annuler</button><button type="submit" class="add">Enregistrer</button></div></form></div></div><script src="app.js?v=32"></script>
+  <div id="eventModal" class="modal" aria-hidden="true"><div class="modal-card"><div class="modal-head"><h2>Nouvel événement</h2><button id="closeModal" class="round-btn" aria-label="Fermer">×</button></div><form id="eventForm"><div id="formFields"></div><label class="form-label">Date et heure<input id="eventDate" type="datetime-local" required></label><label class="form-label">Note (facultative)<textarea id="eventNote" rows="2" placeholder="Ajouter une précision…"></textarea></label><div class="modal-actions"><button type="button" id="cancelModal" class="small-btn">Annuler</button><button type="submit" class="add">Enregistrer</button></div></form></div></div><div id="editChastityModal" class="modal" aria-hidden="true"><div class="modal-card"><div class="modal-head"><h2>Modifier la période</h2><button id="closeChastityEditor" class="round-btn" type="button" aria-label="Fermer">×</button></div><form id="editChastityForm"><input id="editChastityId" type="hidden"><label class="form-label">Début<input id="editChastityStart" type="datetime-local" required></label><label class="form-label">Fin (laisser vide si en cours)<input id="editChastityEnd" type="datetime-local"></label><label class="form-label">Modèle au démarrage<select id="editChastityModel"><option>Plate</option><option>Micro</option><option>Courte</option><option>Normale</option><option>Non précisé</option></select></label><div class="modal-actions"><button type="button" id="cancelChastityEditor" class="small-btn">Annuler</button><button type="submit" class="add">Enregistrer</button></div></form></div></div><script src="app.js?v=33"></script>
 </body>
 </html>
