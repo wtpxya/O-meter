@@ -71,3 +71,14 @@ footer{text-align:center;color:#817a91;font-size:10px;padding:15px 8px 3px}
 .cage-lock-indicator{width:36px;height:40px;color:#e5b94f;filter:drop-shadow(0 0 3px #f4c65c) drop-shadow(0 0 7px #d8a52b88)}
 .cage-lock-indicator svg{width:30px;height:34px;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .cage-lock-indicator.is-locked{color:#ffd76b}
+
+/* Chastity status with custom animated SVG pictograms */
+.chastity-status{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin:12px 0 4px;min-height:112px}
+.chastity-status .status-label{font-size:16px;font-weight:800;letter-spacing:.2px}
+.chastity-status .free-label{color:#55d889}
+.chastity-status .caged-label{color:#d8b65b}
+.chastity-status .status-symbol{width:54px;height:64px;overflow:visible}
+.chastity-status .free-symbol{color:#55d889;filter:drop-shadow(0 0 5px #55d88988);animation:freePulse 1.8s ease-in-out infinite}
+.chastity-status .caged-symbol{color:#d8b65b;filter:drop-shadow(0 0 4px #d8b65b66)}
+@keyframes freePulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 3px #55d88966)}50%{transform:scale(1.09);filter:drop-shadow(0 0 11px #55d889cc)}}
+@media(prefers-reduced-motion:reduce){.chastity-status .free-symbol{animation:none}}
