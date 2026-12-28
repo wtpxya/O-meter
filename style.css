@@ -101,3 +101,9 @@ footer{text-align:center;color:#817a91;font-size:10px;padding:15px 8px 3px}
 .chastity-visual-status .free-symbol,.chastity-visual-status .caged-symbol{width:58px;height:76px}
 .chastity-visual-status .free-symbol{filter:drop-shadow(0 0 4px #e8b9a288);animation:freePulse 1.8s ease-in-out infinite}
 .chastity-visual-status .caged-symbol{filter:drop-shadow(0 0 4px #ff626d66)}
+
+/* Inline status label and front-view SVG icon */
+.chastity-visual-status{flex-direction:row;align-items:center;justify-content:center;gap:12px;min-height:64px;margin:0 0 8px}
+.chastity-visual-status .status-label{font-size:16px;white-space:nowrap}
+.chastity-visual-status .status-symbol{width:34px;height:46px;flex:0 0 auto}
+.chastity-visual-status .free-symbol{animation:freePulse 1.8s ease-in-out infinite}
