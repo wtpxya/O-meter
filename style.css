@@ -60,3 +60,9 @@ footer{text-align:center;color:#817a91;font-size:10px;padding:15px 8px 3px}
 .cage-lock-indicator.is-locked{color:#e1e6ed}
 .cage-lock-indicator.is-locked .lock-closed{display:block}
 .cage-lock-indicator.is-locked .lock-open{display:none}
+
+/* Return to the simple golden glow frame; keep the lock indicator */
+.hero.caged{border-color:#d8b65b88;box-shadow:0 0 0 1px #d8b65b35,0 0 18px #d8b65b30,0 12px 35px #0003}
+.hero.caged:after{content:"";position:absolute;inset:-3px;border:1px solid #d8b65b99;border-radius:24px;box-shadow:0 0 10px #d8b65b55,inset 0 0 8px #d8b65b12;background:none;filter:none;pointer-events:none;z-index:3}
+.cage-lock-indicator{color:#d8b65b;filter:drop-shadow(0 0 5px #d8b65b88) drop-shadow(0 2px 3px #000b)}
+.cage-lock-indicator.is-locked{color:#f0cc70}
