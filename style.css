@@ -82,3 +82,7 @@ footer{text-align:center;color:#817a91;font-size:10px;padding:15px 8px 3px}
 .chastity-status .caged-symbol{color:#d8b65b;filter:drop-shadow(0 0 4px #d8b65b66)}
 @keyframes freePulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 3px #55d88966)}50%{transform:scale(1.09);filter:drop-shadow(0 0 11px #55d889cc)}}
 @media(prefers-reduced-motion:reduce){.chastity-status .free-symbol{animation:none}}
+
+/* Encaged status: red signal, free status remains green */
+.chastity-status .caged-label{color:#ff626d}
+.chastity-status .caged-symbol{color:#ff626d;filter:drop-shadow(0 0 5px #ff626d88)}
