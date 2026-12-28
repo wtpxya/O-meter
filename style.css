@@ -66,3 +66,8 @@ footer{text-align:center;color:#817a91;font-size:10px;padding:15px 8px 3px}
 .hero.caged:after{content:"";position:absolute;inset:-3px;border:1px solid #d8b65b99;border-radius:24px;box-shadow:0 0 10px #d8b65b55,inset 0 0 8px #d8b65b12;background:none;filter:none;pointer-events:none;z-index:3}
 .cage-lock-indicator{color:#d8b65b;filter:drop-shadow(0 0 5px #d8b65b88) drop-shadow(0 2px 3px #000b)}
 .cage-lock-indicator.is-locked{color:#f0cc70}
+
+/* Style 5: delicate neon-outline gold padlock */
+.cage-lock-indicator{width:36px;height:40px;color:#e5b94f;filter:drop-shadow(0 0 3px #f4c65c) drop-shadow(0 0 7px #d8a52b88)}
+.cage-lock-indicator svg{width:30px;height:34px;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.cage-lock-indicator.is-locked{color:#ffd76b}
